@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puri Taman Sari Homestay - Ketentraman Autentik di Ubud, Bali</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Memuat Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        // Konfigurasi Tailwind untuk font dan warna kustom khas Bali
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        bali: {
+                            50: '#f4f7f4',
+                            100: '#e3ebe4',
+                            200: '#c7d7c9',
+                            300: '#9eba9f',
+                            400: '#729775',
+                            500: '#517a54',
+                            600: '#3e6041',
+                            700: '#334d35',
+                            800: '#2a3e2c',
+                            900: '#233325',
+                        },
+                        sand: {
+                            50: '#fcfaf7',
+                            100: '#f7f3eb',
+                            200: '#efe6d5',
+                            300: '#e3d2b5',
+                            800: '#6b5335',
+                            900: '#4a3822',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-sand-50 text-stone-800 font-sans antialiased selection:bg-bali-600 selection:text-white">
+
+    <!-- Navigasi Utama -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Homestay -->
+                <a href="#beranda" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-bali-700 rounded-xl flex items-center justify-center text-white shadow-md group-hover:bg-bali-800 transition">
+                        <i class="fa-solid fa-spa text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-bali-900 block leading-none">Puri Taman Sari</span>
+                        <span class="text-xs text-stone-500 tracking-widest uppercase">Ubud • Bali</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-medium text-stone-700 hover:text-bali-700 transition">Beranda</a>
+                    <a href="#tentang" class="text-sm font-medium text-stone-700 hover:text-bali-700 transition">Tentang Kami</a>
+                    <a href="#kamar" class="text-sm font-medium text-stone-700 hover:text-bali-700 transition">Pilihan Kamar</a>
+                    <a href="#fasilitas" class="text-sm font-medium text-stone-700 hover:text-bali-700 transition">Fasilitas</a>
+                    <a href="#galeri" class="text-sm font-medium text-stone-700 hover:text-bali-700 transition">Galeri</a>
+                    <a href="#lokasi" class="text-sm font-medium text-stone-700 hover:text-bali-700 transition">Lokasi</a>
+                </div>
+
+                <!-- Tombol Aksi Desktop -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button onclick="openBookingModal('Kamar Deluxe Taman')" class="bg-bali-700 hover:bg-bali-800 text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+                        Pesan Sekarang
+                    </button>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-3 rounded-xl text-stone-700 hover:bg-sand-200 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-sand-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-sand-100">Beranda</a>
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-sand-100">Tentang Kami</a>
+            <a href="#kamar" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-sand-100">Pilihan Kamar</a>
+            <a href="#fasilitas" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-sand-100">Fasilitas</a>
+            <a href="#galeri" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-sand-100">Galeri</a>
+            <a href="#lokasi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-sand-100">Lokasi</a>
+            <div class="pt-2">
+                <button onclick="openBookingModal('Kamar Deluxe Taman')" class="w-full bg-bali-700 text-white font-semibold py-3.5 rounded-xl shadow-md">
+                    Pesan Kamar Sekarang
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bagian Hero / Beranda -->
+    <section id="beranda" class="relative pt-20 min-h-screen flex items-center">
+        <!-- Gambar Latar Belakang dengan Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/334d35/ffffff?text=Puri+Taman+Sari+Bali'" 
+                 alt="Pemandangan Sawah dan Vila Tropis di Bali" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-stone-900/80 via-stone-900/50 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
+            <div class="max-w-2xl text-white space-y-6">
+                <div class="inline-flex items-center space-x-2 bg-white/15 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full text-sm">
+                    <i class="fa-solid fa-location-dot text-amber-300"></i>
+                    <span>Jalan Tirta Tawar, Ubud, Gianyar - Bali</span>
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+                    Rasakan Hangatnya Keramahan Keluarga Bali
+                </h1>
+                
+                <p class="text-base sm:text-lg text-stone-200 leading-relaxed">
+                    Menginap di tengah taman tropis yang rimbun dan pemandangan sawah terasering yang menenangkan. Nikmati kenyamanan modern berpadu dengan arsitektur tradisional Bali yang autentik.
+                </p>
+
+                <!-- Widget Cek Ketersediaan Cepat -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-2xl text-stone-800 mt-8">
+                    <form onsubmit="handleQuickSearch(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Check-In</label>
+                            <input type="date" id="quick-checkin" required class="w-full px-3.5 py-2.5 bg-sand-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-bali-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Check-Out</label>
+                            <input type="date" id="quick-checkout" required class="w-full px-3.5 py-2.5 bg-sand-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-bali-600">
+                        </div>
+                        <button type="submit" class="w-full bg-bali-700 hover:bg-bali-800 text-white font-semibold py-3 px-4 rounded-xl transition flex items-center justify-center space-x-2 shadow-md">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Cek Kamar</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Statistik Singkat -->
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/20">
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-serif font-bold text-amber-300">4.9/5</p>
+                        <p class="text-xs sm:text-sm text-stone-300">Rating Tamu (420+)</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-serif font-bold text-amber-300">10 Menit</p>
+                        <p class="text-xs sm:text-sm text-stone-300">Ke Pasar Seni Ubud</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-serif font-bold text-amber-300">100%</p>
+                        <p class="text-xs sm:text-sm text-stone-300">Sarapan Organik Lokal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Tentang Kami -->
+    <section id="tentang" class="py-20 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Kolase Gambar -->
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/517a54/ffffff?text=Arsitektur+Bali'" 
+                         alt="Gerbang Tradisional Bali" 
+                         class="w-full h-64 sm:h-80 object-cover rounded-2xl shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/6b5335/ffffff?text=Taman+Tropis'" 
+                         alt="Kolam Renang dan Taman Homestay" 
+                         class="w-full h-64 sm:h-80 object-cover rounded-2xl shadow-lg mt-8">
+                </div>
+
+                <!-- Deskripsi -->
+                <div class="space-y-6">
+                    <span class="text-bali-700 font-semibold text-sm uppercase tracking-widest">Tentang Puri Taman Sari</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 leading-tight">
+                        Lebih Dari Sekadar Tempat Menginap, Ini Adalah Rumah Kedua Anda di Bali
+                    </h2>
+                    <p class="text-stone-600 leading-relaxed">
+                        Didirikan oleh keluarga lokal Ubud pada tahun 2015, <strong>Puri Taman Sari Homestay</strong> dirancang menggunakan konsep <em>Tri Hita Karana</em>—menjaga keharmonisan antara manusia, alam, dan spiritualitas.
+                    </p>
+                    <p class="text-stone-600 leading-relaxed">
+                        Setiap pagi Anda akan dibangunkan oleh kicauan burung tropis, aroma dupa cendana yang menenangkan, serta sajian kopi Bali hangat dan pisang goreng madu di teras pribadi Anda.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start space-x-3 bg-white p-4 rounded-xl border border-sand-200">
+                            <div class="w-10 h-10 rounded-lg bg-bali-100 text-bali-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Suasana Asri & Tenang</h4>
+                                <p class="text-xs text-stone-500 mt-1">Jauh dari kebisingan jalan raya, dikelilingi pohon kelapa dan kamboja.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 bg-white p-4 rounded-xl border border-sand-200">
+                            <div class="w-10 h-10 rounded-lg bg-bali-100 text-bali-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Sarapan Gratis Tiap Pagi</h4>
+                                <p class="text-xs text-stone-500 mt-1">Pilihan menu tradisional Bali atau sarapan kontinental segar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Pilihan Kamar -->
+    <section id="kamar" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="text-bali-700 font-semibold text-sm uppercase tracking-widest">Akomodasi Nyaman</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Pilihan Kamar & Bungalow</h2>
+                <p class="text-stone-600">Semua kamar dilengkapi AC, Wi-Fi berkecepatan tinggi, kamar mandi dalam dengan air panas, serta teras pribadi.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Kartu Kamar 1 -->
+                <div class="bg-sand-50 rounded-2xl overflow-hidden border border-sand-200 shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/3e6041/ffffff?text=Kamar+Standard+Taman'" 
+                             alt="Kamar Standard Taman" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-bali-800 text-xs font-bold px-3 py-1.5 rounded-lg shadow">
+                            Favorit Solo / Pasangan
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-stone-900">Kamar Standard Taman</h3>
+                            </div>
+                            <p class="text-sm text-stone-600 mb-4">Kamar nyaman bernuansa kayu jati dengan teras yang menghadap langsung ke taman bunga tropis.</p>
+                            <div class="flex flex-wrap gap-2 text-xs text-stone-600">
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-sand-200"><i class="fa-solid fa-user-group mr-1 text-bali-600"></i> 2 Tamu</span>
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-sand-200"><i class="fa-solid fa-bed mr-1 text-bali-600"></i> Queen Bed</span>
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-sand-200"><i class="fa-solid fa-maximize mr-1 text-bali-600"></i> 28 m²</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-sand-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-stone-500 block">Mulai dari</span>
+                                <span class="text-xl font-bold text-bali-800">Rp 450.000</span>
+                                <span class="text-xs text-stone-500">/malam</span>
+                            </div>
+                            <button onclick="openBookingModal('Kamar Standard Taman', 450000)" class="bg-bali-700 hover:bg-bali-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition">
+                                Pilih Kamar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Kamar 2 -->
+                <div class="bg-sand-50 rounded-2xl overflow-hidden border-2 border-bali-600 shadow-md hover:shadow-xl transition duration-300 flex flex-col relative">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/334d35/ffffff?text=Deluxe+Pemandangan+Sawah'" 
+                             alt="Deluxe Pemandangan Sawah" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-bali-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow">
+                            Terpopuler
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-stone-900">Deluxe Pemandangan Sawah</h3>
+                            </div>
+                            <p class="text-sm text-stone-600 mb-4">Balkon luas menghadap hamparan sawah hijau Ubud, dilengkapi bathtub batu alam semi-terbuka.</p>
+                            <div class="flex flex-wrap gap-2 text-xs text-stone-600">
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-sand-200"><i class="fa-solid fa-user-group mr-1 text-bali-600"></i> 2 Tamu</span>
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-sand-200"><i class="fa-solid fa-bed mr-1 text-bali-600"></i> King Bed</span>
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-sand-200"><i class="fa-solid fa-bath mr-1 text-bali-600"></i> Bathtub</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-sand-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-stone-500 block">Mulai dari</span>
+                                <span class="text-xl font-bold text-bali-800">Rp 680.000</span>
+                                <span class="text-xs text-stone-500">/malam</span>
+                            </div>
+                            <button onclick="openBookingModal('Deluxe Pemandangan Sawah', 680000)" class="bg-bali-700 hover:bg-bali-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition">
+                                Pilih Kamar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Kamar 3 -->
+                <div class="bg-sand-50 rounded-2xl overflow-hidden border border-sand-200 shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/2a3e2c/ffffff?text=Bungalow+Keluarga'" 
+                             alt="Bungalow Keluarga Lumbung" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-bali-800 text-xs font-bold px-3 py-1.5 rounded-lg shadow">
+                            Untuk Keluarga
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-stone-900">Bungalow Keluarga Lumbung</h3>
+                            </div>
+                            <p class="text-sm text-stone-600 mb-4">Bangunan dua lantai bergaya lumbung padi Bali dengan ruang santai keluarga dan akses langsung ke kolam renang.</p>
+                            <div class="flex flex-wrap gap-2 text-xs text-stone-600">
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-sand-200"><i class="fa-solid fa-user-group mr-1 text-bali-600"></i> 4 Tamu</span>
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-sand-200"><i class="fa-solid fa-bed mr-1 text-bali-600"></i> 2 Double Bed</span>
+                                <span class="bg-white px-2.5 py-1 rounded-md border border-sand-200"><i class="fa-solid fa-maximize mr-1 text-bali-600"></i> 54 m²</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-sand-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-stone-500 block">Mulai dari</span>
+                                <span class="text-xl font-bold text-bali-800">Rp 950.000</span>
+                                <span class="text-xs text-stone-500">/malam</span>
+                            </div>
+                            <button onclick="openBookingModal('Bungalow Keluarga Lumbung', 950000)" class="bg-bali-700 hover:bg-bali-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition">
+                                Pilih Kamar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Fasilitas & Aktivitas -->
+    <section id="fasilitas" class="py-20 bg-bali-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="text-amber-300 font-semibold text-sm uppercase tracking-widest">Layanan & Pengalaman</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold">Fasilitas Homestay</h2>
+                <p class="text-bali-200">Kami memastikan setiap kebutuhan liburan Anda terpenuhi dengan sentuhan kehangatan lokal.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-bali-800/70 border border-bali-700 p-6 rounded-2xl space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-water-ladder"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Kolam Renang Alam</h3>
+                    <p class="text-sm text-bali-200">Kolam renang air jernih dengan kursi berjemur yang menghadap pepohonan tropis.</p>
+                </div>
+
+                <div class="bg-bali-800/70 border border-bali-700 p-6 rounded-2xl space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Wi-Fi Fiber Cepat</h3>
+                    <p class="text-sm text-bali-200">Koneksi internet stabil hingga 100 Mbps di seluruh area kamar dan taman untuk bekerja jarak jauh.</p>
+                </div>
+
+                <div class="bg-bali-800/70 border border-bali-700 p-6 rounded-2xl space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Sewa Skuter & Tur</h3>
+                    <p class="text-sm text-bali-200">Penyewaan motor harian dan paket tur privat ke Tegallalang, Tirta Empul, hingga Gunung Batur.</p>
+                </div>
+
+                <div class="bg-bali-800/70 border border-bali-700 p-6 rounded-2xl space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-hands-praying"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Kelas Membuat Canang</h3>
+                    <p class="text-sm text-bali-200">Aktivitas budaya gratis setiap hari Minggu pagi belajar merangkai janur dan canang sari bersama tuan rumah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Galeri Suasana -->
+    <section id="galeri" class="py-20 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-bali-700 font-semibold text-sm uppercase tracking-widest">Potret Keindahan</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">Galeri Puri Taman Sari</h2>
+                </div>
+                <p class="text-stone-600 max-w-md text-sm">Intip sudut-sudut damai di homestay kami yang siap menyambut kedatangan Anda di Pulau Dewata.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="col-span-2 row-span-2 overflow-hidden rounded-2xl shadow-md group">
+                    <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=80" 
+                         onerror="this.src='https://placehold.co/800x800/334d35/ffffff?text=Terasering+Sawah+Ubud'" 
+                         alt="Pemandangan Sawah Ubud" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-48 sm:h-56 group">
+                    <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x400/517a54/ffffff?text=Kolam+Renang'" 
+                         alt="Kolam Renang Tropis" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-48 sm:h-56 group">
+                    <img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x400/6b5335/ffffff?text=Sarapan+Bali'" 
+                         alt="Sarapan Tropis Segar" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-48 sm:h-56 group">
+                    <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x400/3e6041/ffffff?text=Pura+Keluarga'" 
+                         alt="Ornamen Pura Bali" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-48 sm:h-56 group">
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x400/2a3e2c/ffffff?text=Teras+Santai'" 
+                         alt="Area Santai Sore" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Ulasan Tamu -->
+    <section class="py-20 bg-white border-t border-sand-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-bali-700 font-semibold text-sm uppercase tracking-widest">Cerita Mereka</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">Apa Kata Tamu Kami?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-sand-50 p-6 rounded-2xl border border-sand-200 space-y-4">
+                    <div class="flex text-amber-500 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-stone-700 text-sm italic leading-relaxed">
+                        "Bli Made dan keluarga sangat ramah! Kamar bersih, wangi pandan, dan sarapan pancake pisangnya juara. Sangat tenang untuk healing di Ubud."
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-bali-200 text-bali-800 font-bold flex items-center justify-center">AN</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-stone-900">Anisa Rahmawati</h4>
+                            <span class="text-xs text-stone-500">Jakarta, Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-sand-50 p-6 rounded-2xl border border-sand-200 space-y-4">
+                    <div class="flex text-amber-500 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-stone-700 text-sm italic leading-relaxed">
+                        "Lokasi strategis tapi tetap jauh dari keramaian. Wi-Fi kencang sekali buat saya yang kerja remote selama seminggu di sini. Pasti kembali lagi!"
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-bali-200 text-bali-800 font-bold flex items-center justify-center">DW</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-stone-900">Dimas Wijaya</h4>
+                            <span class="text-xs text-stone-500">Bandung, Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-sand-50 p-6 rounded-2xl border border-sand-200 space-y-4">
+                    <div class="flex text-amber-500 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-stone-700 text-sm italic leading-relaxed">
+                        "Anak-anak suka sekali berenang dan ikut belajar membuat canang sari. Arsitektur balinya sangat autentik dan terawat dengan sangat baik."
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-bali-200 text-bali-800 font-bold flex items-center justify-center">SL</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-stone-900">Sarah & Lukas</h4>
+                            <span class="text-xs text-stone-500">Surabaya, Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Lokasi & Kontak -->
+    <section id="lokasi" class="py-20 bg-sand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-lg overflow-hidden border border-sand-200 grid grid-cols-1 lg:grid-cols-2">
+                <div class="p-8 sm:p-12 space-y-6">
+                    <span class="text-bali-700 font-semibold text-sm uppercase tracking-widest">Kunjungi Kami</span>
+                    <h2 class="font-serif text-3xl font-bold text-stone-900">Lokasi Strategis di Jantung Ubud</h2>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Hanya 60 menit berkendara dari Bandara Internasional I Gusti Ngurah Rai. Kami juga menyediakan layanan penjemputan bandara dengan sopir pribadi.
+                    </p>
+
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-bali-700 mt-1"></i>
+                            <div>
+                                <strong class="block text-stone-900">Alamat Lengkap:</strong>
+                                <span class="text-stone-600">Jl. Tirta Tawar No. 88, Kutuh Kaja, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-brands fa-whatsapp text-bali-700 mt-1 text-base"></i>
+                            <div>
+                                <strong class="block text-stone-900">WhatsApp & Telepon (24 Jam):</strong>
+                                <span class="text-stone-600">+62 812-3890-4421 (Bli Made)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-envelope text-bali-700 mt-1"></i>
+                            <div>
+                                <strong class="block text-stone-900">Email Reservasi:</strong>
+                                <span class="text-stone-600">reservasi@puritamansaribali.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-wrap gap-3">
+                        <button onclick="openBookingModal('Deluxe Pemandangan Sawah', 680000)" class="bg-bali-700 hover:bg-bali-800 text-white font-semibold px-6 py-3 rounded-xl transition shadow">
+                            Formulir Reservasi
+                        </button>
+                        <button onclick="copyPhoneNumber()" class="bg-sand-100 hover:bg-sand-200 text-stone-800 font-semibold px-5 py-3 rounded-xl transition border border-sand-300">
+                            <i class="fa-regular fa-copy mr-1.5"></i> Salin No. WA
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visualisasi Peta / Akses Sekitar -->
+                <div class="bg-bali-800 text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
+                    <div class="relative z-10 space-y-6">
+                        <h3 class="font-serif text-2xl font-bold text-amber-300">Jarak ke Destinasi Populer</h3>
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex justify-between items-center border-b border-bali-700 pb-3">
+                                <span><i class="fa-solid fa-landmark mr-2 text-amber-300"></i> Puri Saren Agung & Pasar Ubud</span>
+                                <span class="bg-bali-900 px-3 py-1 rounded-full text-xs">10 Menit</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b border-bali-700 pb-3">
+                                <span><i class="fa-solid fa-tree mr-2 text-amber-300"></i> Sacred Monkey Forest Ubud</span>
+                                <span class="bg-bali-900 px-3 py-1 rounded-full text-xs">15 Menit</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b border-bali-700 pb-3">
+                                <span><i class="fa-solid fa-seedling mr-2 text-amber-300"></i> Terasering Sawah Tegallalang</span>
+                                <span class="bg-bali-900 px-3 py-1 rounded-full text-xs">18 Menit</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b border-bali-700 pb-3">
+                                <span><i class="fa-solid fa-person-hiking mr-2 text-amber-300"></i> Bukit Campuhan Ridge Walk</span>
+                                <span class="bg-bali-900 px-3 py-1 rounded-full text-xs">12 Menit</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="relative z-10 mt-8 bg-bali-900/80 p-4 rounded-2xl border border-bali-700 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-bali-200">Check-in: <strong class="text-white">14.00 WITA</strong></p>
+                            <p class="text-xs text-bali-200">Check-out: <strong class="text-white">12.00 WITA</strong></p>
+                        </div>
+                        <span class="text-xs bg-amber-400 text-bali-950 font-bold px-3 py-1.5 rounded-lg">Penitipan Bagasi Gratis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 bg-bali-700 rounded-xl flex items-center justify-center text-white">
+                    <i class="fa-solid fa-spa"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-lg font-bold text-white block leading-none">Puri Taman Sari Homestay</span>
+                    <span class="text-xs text-stone-500">Ubud, Gianyar, Bali</span>
+                </div>
+            </div>
+            
+            <p class="text-xs text-center md:text-left">
+                &copy; 2026 Puri Taman Sari Homestay Bali. Hak Cipta Dilindungi.
+            </p>
+
+            <div class="flex space-x-4 text-lg">
+                <a href="#beranda" aria-label="Instagram" class="hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#beranda" aria-label="Facebook" class="hover:text-white transition"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#beranda" aria-label="WhatsApp" class="hover:text-white transition"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Pemesanan Kamar -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in max-h-[90vh] overflow-y-auto">
+            <button onclick="closeBookingModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sand-100 hover:bg-sand-200 flex items-center justify-center text-stone-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-bali-700">Reservasi Langsung</span>
+                <h3 class="font-serif text-2xl font-bold text-stone-900 mt-1">Pesan Kamar Anda</h3>
+                <p class="text-xs text-stone-500 mt-1">Tanpa biaya tambahan. Pembayaran dapat dilakukan saat tiba di homestay.</p>
+            </div>
+
+            <form onsubmit="submitBooking(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Tipe Kamar</label>
+                    <select id="modal-room" onchange="updateTotalPrice()" class="w-full px-4 py-3 bg-sand-50 border border-stone-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bali-600">
+                        <option value="450000">Kamar Standard Taman - Rp 450.000 / malam</option>
+                        <option value="680000" selected>Deluxe Pemandangan Sawah - Rp 680.000 / malam</option>
+                        <option value="950000">Bungalow Keluarga Lumbung - Rp 950.000 / malam</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Check-In</label>
+                        <input type="date" id="modal-checkin" onchange="updateTotalPrice()" required class="w-full px-3.5 py-2.5 bg-sand-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-bali-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Check-Out</label>
+                        <input type="date" id="modal-checkout" onchange="updateTotalPrice()" required class="w-full px-3.5 py-2.5 bg-sand-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-bali-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Nama Lengkap Tamu</label>
+                    <input type="text" id="modal-name" placeholder="Contoh: Budi Santoso" required class="w-full px-4 py-2.5 bg-sand-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-bali-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Nomor WhatsApp</label>
+                    <input type="tel" id="modal-phone" placeholder="Contoh: 081234567890" required class="w-full px-4 py-2.5 bg-sand-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-bali-600">
+                </div>
+
+                <!-- Ringkasan Biaya -->
+                <div class="bg-bali-50 border border-bali-200 p-4 rounded-2xl flex justify-between items-center">
+                    <div>
+                        <span class="text-xs text-stone-600 block">Estimasi Total (<span id="total-nights">1</span> Malam)</span>
+                        <span class="text-xs text-bali-700 font-medium">Termasuk sarapan & pajak</span>
+                    </div>
+                    <span id="total-price" class="text-xl font-bold text-bali-900">Rp 680.000</span>
+                </div>
+
+                <button type="submit" class="w-full bg-bali-700 hover:bg-bali-800 text-white font-semibold py-3.5 rounded-xl shadow-lg transition">
+                    Konfirmasi Pemesanan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Kotak Pesan Notifikasi (Pengganti alert) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-bali-900 text-white px-5 py-4 rounded-2xl shadow-2xl border border-bali-700 items-start space-x-3">
+        <i class="fa-solid fa-circle-check text-amber-300 text-xl mt-0.5"></i>
+        <div>
+            <h4 id="toast-title" class="font-bold text-sm">Berhasil!</h4>
+            <p id="toast-message" class="text-xs text-bali-100 mt-1">Pesan notifikasi.</p>
+        </div>
+    </div>
+
+    <!-- Script Interaktivitas -->
+    <script>
+        // Set tanggal default hari ini dan besok pada form tanggal
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+
+            const formatDate = (date) => date.toISOString().split('T')[0];
+
+            const quickIn = document.getElementById('quick-checkin');
+            const quickOut = document.getElementById('quick-checkout');
+            const modalIn = document.getElementById('modal-checkin');
+            const modalOut = document.getElementById('modal-checkout');
+
+            if (quickIn && quickOut) {
+                quickIn.value = formatDate(today);
+                quickIn.min = formatDate(today);
+                quickOut.value = formatDate(tomorrow);
+                quickOut.min = formatDate(tomorrow);
+            }
+
+            if (modalIn && modalOut) {
+                modalIn.value = formatDate(today);
+                modalIn.min = formatDate(today);
+                modalOut.value = formatDate(tomorrow);
+                modalOut.min = formatDate(tomorrow);
+            }
+        });
+
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Fungsi menampilkan notifikasi toast kustom
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4500);
+        }
+
+        // Pencarian cepat dari bagian Hero
+        function handleQuickSearch(event) {
+            event.preventDefault();
+            const checkInVal = document.getElementById('quick-checkin').value;
+            const checkOutVal = document.getElementById('quick-checkout').value;
+
+            document.getElementById('modal-checkin').value = checkInVal;
+            document.getElementById('modal-checkout').value = checkOutVal;
+            
+            openBookingModal('Deluxe Pemandangan Sawah', 680000);
+            showToast('Kamar Tersedia!', 'Silakan lengkapi detail pemesanan Anda untuk tanggal tersebut.');
+        }
+
+        // Kontrol Modal Pemesanan
+        function openBookingModal(roomName = '', price = 680000) {
+            const modal = document.getElementById('booking-modal');
+            const roomSelect = document.getElementById('modal-room');
+            
+            if (price) {
+                roomSelect.value = price.toString();
+            }
+            
+            updateTotalPrice();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Hitung total malam dan harga otomatis
+        function updateTotalPrice() {
+            const pricePerNight = parseInt(document.getElementById('modal-room').value, 10);
+            const inDate = new Date(document.getElementById('modal-checkin').value);
+            const outDate = new Date(document.getElementById('modal-checkout').value);
+
+            let nights = 1;
+            if (!isNaN(inDate) && !isNaN(outDate) && outDate > inDate) {
+                const diffTime = Math.abs(outDate - inDate);
+                nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            }
+
+            const total = pricePerNight * nights;
+            document.getElementById('total-nights').textContent = nights;
+            document.getElementById('total-price').textContent = 'Rp ' + total.toLocaleString('id-ID');
+        }
+
+        // Proses kirim reservasi
+        function submitBooking(event) {
+            event.preventDefault();
+            const name = document.getElementById('modal-name').value;
+            const roomSelect = document.getElementById('modal-room');
+            const roomText = roomSelect.options[roomSelect.selectedIndex].text.split('-')[0].trim();
+
+            closeBookingModal();
+            showToast(
+                'Reservasi Diterima!',
+                `Terima kasih ${name}. Konfirmasi untuk ${roomText} telah dikirim ke WhatsApp Anda.`
+            );
+            event.target.reset();
+        }
+
+        // Salin nomor WhatsApp ke clipboard
+        function copyPhoneNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '+6281238904421';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Nomor Disalin', 'Nomor WhatsApp +62 812-3890-4421 siap ditempel.');
+        }
+    </script>
+</body>
+</html>INDEX
